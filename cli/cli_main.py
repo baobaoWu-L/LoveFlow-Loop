@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import typer
-from cli.cli_logo import TINY
+from cli.cli_logo import LOGO
 
 app = typer.Typer(
     name="loveflow-code",
@@ -44,7 +44,7 @@ def dialog(ctx: typer.Context):
         print(f"  {DIM}loveflow-code config{RESET}\n")
         return
 
-    print(f"\n{TINY}")
+    print(f"\n{LOGO}")
     print(f"  {PINK}< LoveFlow >>{RESET}  {DIM}输入需求，自动编码{RESET}")
     print(f"  {DIM}  输入 exit 退出{RESET}\n")
 

@@ -1,31 +1,49 @@
 # -*- coding: utf-8 -*-
-"""
-LoveFlow ASCII Logo — runtime load from images/LoveFlow.txt
-CLI: pink ANSI output. Desktop: PNG.
-"""
+"""LoveFlow Logo — LoveFlow-Code 文字 + 心形图案"""
 
 import os
-from pathlib import Path
 
 PINK = "\033[38;5;205m"
+ITALIC = "\033[3m"
 RESET = "\033[0m"
 
-_LOGO_PATH = Path(__file__).resolve().parent.parent / "images" / "LoveFlow.txt"
+# LoveFlow-Code 文字 (4行，ascii_new_roman 字体)
+_TEXT = [
+    " __,  ____,__  _,____,____,__,  ____, _   _,       ____,____, ____,____,",
+    "(-|  (-/  (-\\  /(-|_,(-|_,(-|  (-/  \\(-|  |  ____,(-/  (-/  \\(-|  (-|_, ",
+    " _|__,_\\__/,_\\/  _|__,_|   _|__,_\\__/,_|/\\|,(      _\\__,_\\__/,_|__/_|__,",
+    "(    (     (    (    (    (    (     (            (    (     (    (       ",
+]
+
+# 从 LoveFlow.txt 等比缩放心形 (10行×24列)
+_HEART = [
+    "    ░▒▒▒▒▒▓▒░  ▒▒▒▒▒▓▓▒",
+    "  ░▒▒░     ░▒▒▒░     ░░▒▒",
+    " ░▓░           ░       ░▒",
+    " ▒▓      ▒▒   ▒▒░▒░     ▓",
+    " ░▓▒   ▒▒░   ▒▒   ▒▒░  ▒▒",
+    "  ░▓▒  ░▒▒░ ░▓░  ▒▒░  ▒▒░",
+    "    ░▒▒░ ░░ ▒░  ░░  ░▒▒▒",
+    "      ░▒▒░        ░▒▒░",
+    "        ░▒▒░   ░▒▒▒▒",
+    "           ░▒▒▒▒░",
+]
+
+# 组合：文字在左，心形在右，顶部对齐
+_LOGO_LINES = []
+for i in range(10):
+    text = _TEXT[i] if i < len(_TEXT) else ""
+    heart = _HEART[i]
+    text = text.ljust(70)
+    _LOGO_LINES.append(text + "  " + heart)
+
+LOGO_TEXT = "\n".join(_LOGO_LINES)
 
 
-def _load():
-    if _LOGO_PATH.exists():
-        return _LOGO_PATH.read_text(encoding="utf-8").rstrip("\n")
-    return "LoveFlow Loop 2.0"
-
-
-def _pink(text):
+def _pink_italic(s):
     if not os.isatty(1):
-        return text
-    return PINK + text + RESET
+        return s
+    return ITALIC + PINK + s + RESET
 
 
-LOGO_RAW = _load()
-LOGO = _pink(LOGO_RAW)
-LOGO_TINY = LOGO
-LOGO_MINI = LOGO
+LOGO = _pink_italic(LOGO_TEXT)
