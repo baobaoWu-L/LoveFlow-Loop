@@ -1,0 +1,40 @@
+# 环境配置（含 API Key，切勿提交）
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# LoveFlow 运行时数据
+.loveflow/
+.agent/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 测试产物
+.coverage
+coverage.json
+htmlcov/
+.pytest_cache/
+*.log
+
+# Loop 生成的测试文件
+hello.py

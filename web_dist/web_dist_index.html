@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveFlow Loop 2.0 — 全自主 AI 编程代理</title>
+  <style>
+    :root { color-scheme: light; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    h1 { font-size: 36px; color: #1a1a2e; margin-bottom: 8px; }
+    .tagline { font-size: 18px; color: #6c5ce7; margin-bottom: 32px; }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .feature {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #eee;
+    }
+    .feature h3 { font-size: 15px; color: #1a1a2e; margin-bottom: 4px; }
+    .feature p { font-size: 13px; color: #888; }
+    .install-box {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .install-box code {
+      color: #a29bfe;
+      font-family: "Fira Code", monospace;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+    .btn-primary { background: #6c5ce7; color: #fff; }
+    .btn-download { background: #00b894; color: #fff; }
+    .links { margin-top: 24px; }
+    .links a { color: #6c5ce7; text-decoration: none; font-size: 14px; margin: 0 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 LoveFlow Loop 2.0</h1>
+    <p class="tagline">全自主 AI 编程代理 · 安全 · 可控 · 可回滚</p>
+
+    <div class="features">
+      <div class="feature">
+        <h3>🧠 全自主编码 Loop</h3>
+        <p>Plan → Code → Test → Reflect → Integrate → Summary，零人工干预</p>
+      </div>
+      <div class="feature">
+        <h3>🛡 安全沙箱隔离</h3>
+        <p>Docker + Subprocess 双模式，25 个安全探针，阻断率 ≥ 95%</p>
+      </div>
+      <div class="feature">
+        <h3>📝 变更可逆</h3>
+        <p>每次写操作自动生成 undo patch，无 Git 场景下完整回滚</p>
+      </div>
+      <div class="feature">
+        <h3>🔗 任意模型接入</h3>
+        <p>api_key + base_url + model 三项配置，兼容所有 OpenAI/Anthropic 协议</p>
+      </div>
+      <div class="feature">
+        <h3>💾 崩溃恢复 100%</h3>
+        <p>Checkpoint 原子写入 + SHA256 校验，断电也不丢状态</p>
+      </div>
+      <div class="feature">
+        <h3>📊 可视化监控</h3>
+        <p>Desktop 只读面板 + 变更时间轴 + 一键回退，实时掌握 Loop 状态</p>
+      </div>
+    </div>
+
+    <div class="install-box">
+      <code>pip install httpx openai anthropic typer rich --break-system-packages</code>
+      <br>
+      <code>python cli/cli_main.py run "你的需求"</code>
+    </div>
+
+    <div>
+      <a href="#" class="btn btn-primary">📦 下载桌面版</a>
+      <a href="#" class="btn btn-download">⚡ CLI 一键安装</a>
+    </div>
+
+    <div class="links">
+      <a href="web_dist_docs/getting_started.md">📖 快速开始</a>
+      <a href="web_dist_docs/trust_contract.md">🤝 信任契约</a>
+      <a href="https://github.com/loveflow/loveflow-loop">💻 GitHub</a>
+    </div>
+  </div>
+</body>
+</html>

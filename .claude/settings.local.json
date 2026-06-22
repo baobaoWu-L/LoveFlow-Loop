@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config *)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)",
+      "Bash(HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897 gh repo *)",
+      "Bash(rmdir \"D:/LoveFlow_Loop/autonomous_coder\")",
+      "Bash(rm -rf \"D:/LoveFlow_Loop/autonomous_coder\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git remote *)",
+      "Bash(HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897 git push -u origin main)",
+      "Bash(git commit --amend -m ' *)"
+    ]
+  }
+}
